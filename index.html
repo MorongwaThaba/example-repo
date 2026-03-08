@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>practicalTask</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <img src="image.png" alt="brand logo" />
+      <h1 class="title">Adequate Hair Studio</h1>
+      <p id="greeting" class="subtitle">Welcome!</p>
+
+      <!-- Username (cookie) -->
+      <div class="toolbar">
+        <div class="control">
+          <label for="usernameInput">Name:</label>
+          <input id="usernameInput" type="text" placeholder="Full Name" />
+          <button id="saveNameBtn" type="button">Save Name</button>
+        </div>
+
+        <!-- Currency preference (cookie) -->
+        <div class="control">
+          <label for="currencySelect">Currency:</label>
+          <select id="currencySelect">
+            <option value="ZAR">ZAR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+          <button id="saveCurrencyBtn" type="button">Save Currency</button>
+        </div>
+
+        <!-- Font preference (sessionStorage) -->
+        <div class="control">
+          <label for="fontSelect">Font:</label>
+          <select id="fontSelect">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="Georgia, serif">Georgia</option>
+          </select>
+          <button id="applyFontBtn" type="button">Apply Font</button>
+        </div>
+      </div>
+
+      <!-- Cache indicator -->
+      <p id="cacheIndicator" class="cache-indicator">Cache status: checking…</p>
+    </header>
+
+    <!-- PRODUCT CATALOG -->
+    <main class="main">
+      <section class="panel">
+        <h2>Our Premium Range</h2>
+
+        <!-- PRODUCT 1 -->
+        <div class="products">
+          <div class="product">
+            <img src="img/wig1.jpeg" alt="Product 1" class="product-img" />
+            <div class="product-info">
+              <h3>30” Waterwave frontal Unit</h3>
+              <p>
+                Price: <span class="price" data-price="4499.00">4499.00</span>
+              </p>
+              <button
+                type="button"
+                onclick="addToCart('30” Waterwave frontal Unit', 4499.0)"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT 2 -->
+          <div class="product">
+            <img src="img/wig2.jpeg" alt="Product 2" class="product-img" />
+            <div class="product-info">
+              <h3>20” Straight Peruvian</h3>
+              <p>
+                Price: <span class="price" data-price="3294.00">3294.00</span>
+              </p>
+              <button
+                type="button"
+                onclick="addToCart('20” Straight Peruvian', 3294.0)"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT 3 -->
+          <div class="product">
+            <img src="img/wig3.jpg" alt="Product 3" class="product-img" />
+            <div class="product-info">
+              <h3>24” Luxe Frontal Unit</h3>
+              <p>
+                Price: <span class="price" data-price="7850.00">7850.00</span>
+              </p>
+              <button
+                type="button"
+                onclick="addToCart('24” Luxe Frontal Unit', 7850.0)"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT 4 -->
+          <div class="product">
+            <img src="img/wig4.jpg" alt="Product 4" class="product-img" />
+            <div class="product-info">
+              <h3>26” Vietnamese Curly frontal Unit</h3>
+              <p>
+                Price: <span class="price" data-price="5199.00">5199.00</span>
+              </p>
+              <button
+                type="button"
+                onclick="addToCart('26” Vietnamese Curly frontal Unit', 5199.0)"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CART -->
+      <section class="panel">
+        <h2>Your Cart</h2>
+
+        <div id="cartStatus" class="cart-status"></div>
+        <ul id="cartList" class="cart-list"></ul>
+
+        <div class="cart-footer">
+          <p class="total">
+            Total: <strong><span id="cartTotal">0.00</span></strong>
+          </p>
+
+          <div class="cart-actions">
+            <!-- Clear cart -->
+            <button id="clearCartBtn" type="button">Clear Cart</button>
+            <!-- Reset preferences -->
+            <button id="resetPrefsBtn" type="button">Reset Preferences</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cookie consent banner -->
+    <div id="cookie-consent" class="cookie-consent" style="display: none">
+      <p>
+        <!-- GDPR compliance -->
+        This site uses cookies to enhance functionality and provide personalized
+        content. We need your consent to use non-essential cookies.
+      </p>
+      <button id="acceptCookiesBtn" type="button">Accept</button>
+    </div>
+    <!-- Main JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
